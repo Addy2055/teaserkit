@@ -25,6 +25,34 @@ Or copy [`skills/launch-video-checklist`](skills/launch-video-checklist/SKILL.md
 skills folder. Then ask your agent to "use the launch video checklist" before building a film and
 before its final render.
 
+### Check any launch video in one command
+
+The skill ships a free checker that works on any MP4, however it was made (HyperFrames, Remotion,
+After Effects, a screen recorder):
+
+```
+node skills/launch-video-checklist/scripts/check-video.mjs film.mp4 --sheet
+```
+
+Real output on "Old Light", one of our own films (it fails loudness, so it gets re-mastered):
+
+```
+PASS  Length          60.0 s
+PASS  Frame rate      60.00 fps
+PASS  Aspect          1920x1080 (16:9)
+PASS  Nothing moving  5.2% of the film (longest 1.3 s)
+PASS  Hard cuts       1 (0.5 per 30 s)
+PASS  Has sound       yes
+FAIL  Loudness        -16.3 LUFS
+      Master to about -14 LUFS integrated.
+PASS  True peak       -1.3 dBFS
+
+7/8 checks pass.
+```
+
+The targets come from measuring 74 of the most-shared AI launch films: about 30 seconds, under 10% of
+the time with nothing moving, about 2 hard cuts per 30 seconds, around -14 LUFS. Needs Node 18+ and ffmpeg.
+
 ## What TeaserKit does
 
 Coding agents can already write a video as code, but the result usually looks like every other AI
@@ -95,6 +123,19 @@ Several free, open-source tools also let a coding agent make video: HyperFrames,
 skills, Videowright, huashu-motion and others. They teach your agent the format, and you direct.
 TeaserKit adds the director. There's an honest comparison, including where TeaserKit is weaker, at
 [teaserkit.com/guides/launch-video-tools-for-coding-agents](https://teaserkit.com/guides/launch-video-tools-for-coding-agents).
+
+## Guides
+
+Free, measured guides for anyone making launch videos, with or without TeaserKit:
+
+- [10 product launch video examples, and what each one teaches](https://teaserkit.com/guides/launch-video-examples)
+- [What makes an AI launch video go viral: 74 films measured](https://teaserkit.com/research/viral-ai-launch-videos)
+- [Remotion vs HyperFrames: which one should your agent use?](https://teaserkit.com/guides/remotion-vs-hyperframes)
+- [Claude for video editing: the model, the skills, the tools](https://teaserkit.com/guides/claude-video-editing)
+- [Music for launch videos: pick it first, cut to it](https://teaserkit.com/guides/launch-video-music)
+- [Sound design for motion graphics, measured](https://teaserkit.com/guides/sound-design-for-motion-graphics)
+- [The Product Hunt launch video: what to make, how to add it](https://teaserkit.com/guides/product-hunt-launch-video)
+- [The best product launch video makers, compared](https://teaserkit.com/guides/launch-video-makers)
 
 ## Built on
 

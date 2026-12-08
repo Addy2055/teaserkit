@@ -121,6 +121,19 @@ If it's far from -14, adjust the music bed and effects, or normalise with
 - The end card shows the logo, one line and the URL, and holds long enough to read them.
 - There is no black frame at any cut.
 
+## Run every measured check at once
+
+`scripts/check-video.mjs` measures checks 8, 10 and 12 plus length, frame rate and aspect on any MP4,
+with the same ffmpeg detectors as the commands above, and prints PASS or FAIL for each:
+
+```bash
+node scripts/check-video.mjs draft.mp4           # report
+node scripts/check-video.mjs draft.mp4 --sheet   # also writes draft.sheet.jpg, a contact sheet to look at
+node scripts/check-video.mjs draft.mp4 --json    # for scripts and CI
+```
+
+It needs Node 18+ and ffmpeg. The exit code is 0 only when every check passes.
+
 ## When it passes
 
 Render the final file at full quality (60 fps if the renderer allows), measure loudness once more
